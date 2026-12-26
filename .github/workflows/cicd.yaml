@@ -1,0 +1,27 @@
+name: ci/cd
+on:
+  workflow_dispatch:
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the repo
+        run: echo " cloning the repo ... "
+  build:
+    needs: [clone]
+    runs-on: ubuntu-latest
+    steps:
+      - name: build image of repo
+        run: echo " bulid image of repo ... "
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: test the build image
+        run: echo " testing image ... "
+  deploy:
+    needs: [build,test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the repo
+        run: echo " cloning the repo ... "
