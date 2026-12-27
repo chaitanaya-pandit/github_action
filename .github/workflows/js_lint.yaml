@@ -1,0 +1,21 @@
+name: nodejs lint
+on:
+  push:
+    paths: "*.js"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the code
+        uses: actions/checkout@v4
+      - name: set up node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Change to your preferred Node version
+          cache: 'npm'
+
+      - name: install dependencies
+        run: npm ci
+      - name: run linter
+        run: npm run lint
